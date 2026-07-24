@@ -41,7 +41,7 @@ onMounted(() => {
 </script>
 <style scoped>
 .dashboard-banner {
-  min-height: 150px;
+  min-height: 220px;
   position: relative;
   display: grid;
   align-items: end;
@@ -49,7 +49,7 @@ onMounted(() => {
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-ink);
-  padding: 22px;
+  padding: 28px;
 }
 .dashboard-banner img,
 .banner-shade {
@@ -60,7 +60,7 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 56%;
+  object-position: center 58%;
 }
 .banner-shade {
   background:
@@ -113,7 +113,7 @@ onMounted(() => {
 }
 @media (max-width: 700px) {
   .dashboard-banner {
-    min-height: 180px;
+    min-height: 230px;
     padding: 18px;
   }
   .banner-chip {
