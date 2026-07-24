@@ -41,7 +41,7 @@ onMounted(() => {
 </script>
 <style scoped>
 .dashboard-banner {
-  min-height: 220px;
+  min-height: 260px;
   position: relative;
   display: grid;
   align-items: end;
@@ -113,7 +113,7 @@ onMounted(() => {
 }
 @media (max-width: 700px) {
   .dashboard-banner {
-    min-height: 230px;
+    min-height: 260px;
     padding: 18px;
   }
   .banner-chip {
