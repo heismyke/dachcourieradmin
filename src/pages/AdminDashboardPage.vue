@@ -1,5 +1,17 @@
 <template>
   <section class="admin-page">
+    <section class="dashboard-banner" aria-label="Courier operations overview">
+      <img :src="bannerImage" alt="" />
+      <div class="banner-shade"></div>
+      <div class="banner-copy">
+        <span>Live network view</span>
+        <strong>Keep every route moving with dispatch, proof, and exceptions in one place.</strong>
+      </div>
+      <div class="banner-chip">
+        <span>Today</span>
+        <strong>{{ store.metrics[0]?.value ?? '184' }}</strong>
+      </div>
+    </section>
     <div class="page-head">
       <div>
         <h1>Dashboard</h1>
@@ -19,6 +31,7 @@ import ActivityFeed from '@/components/dashboard/ActivityFeed.vue'
 import BookingTable from '@/components/bookings/BookingTable.vue'
 import { useAdminDashboardStore } from '@/stores/adminDashboard.store'
 import { useAdminBookingsStore } from '@/stores/adminBookings.store'
+import bannerImage from '@/assets/images/admin-login-depot.png'
 const store = useAdminDashboardStore()
 const bookings = useAdminBookingsStore()
 onMounted(() => {
@@ -27,10 +40,89 @@ onMounted(() => {
 })
 </script>
 <style scoped>
+.dashboard-banner {
+  min-height: 150px;
+  position: relative;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  padding: 22px;
+}
+.dashboard-banner img,
+.banner-shade {
+  position: absolute;
+  inset: 0;
+}
+.dashboard-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 56%;
+}
+.banner-shade {
+  background:
+    linear-gradient(90deg, rgb(7 23 44 / 86%), rgb(7 23 44 / 58%) 46%, rgb(7 23 44 / 16%)),
+    linear-gradient(0deg, rgb(7 23 44 / 42%), transparent);
+}
+.banner-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  display: grid;
+  gap: 7px;
+  color: #fff;
+}
+.banner-copy span,
+.banner-chip span {
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.86rem;
+  font-weight: var(--font-weight-semibold);
+}
+.banner-copy strong {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.05;
+  font-weight: var(--font-weight-bold);
+}
+.banner-chip {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 96px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 7px;
+  background: rgb(255 255 255 / 13%);
+  color: #fff;
+  padding: 10px 12px;
+}
+.banner-chip strong {
+  font-size: 1.35rem;
+  line-height: 1;
+}
 .split {
   display: grid;
   grid-template-columns: 1.4fr 0.7fr;
   gap: 16px;
+}
+@media (max-width: 700px) {
+  .dashboard-banner {
+    min-height: 180px;
+    padding: 18px;
+  }
+  .banner-chip {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: max-content;
+    margin-top: 18px;
+  }
 }
 @media (max-width: 1100px) {
   .split {
