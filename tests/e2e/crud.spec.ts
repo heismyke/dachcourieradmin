@@ -12,27 +12,27 @@ test.beforeEach(async ({ page }) => {
   await signIn(page)
 })
 
-test('bookings can be created, edited, and deleted', async ({ page }) => {
+test('shipments can be created, edited, and deleted', async ({ page }) => {
   await page.goto('/bookings')
-  await page.getByRole('button', { name: 'New booking' }).click()
+  await page.getByRole('button', { name: 'Create shipment' }).click()
   await page.getByLabel('Reference').fill('DACH-CRUD-1')
   await page.getByLabel('Customer').fill('CRUD Customer')
   await page.getByLabel('Route').fill('London to York')
   await page.getByLabel('Status').selectOption('assigned')
   await page.getByLabel('Driver').fill('CRUD Driver')
   await page.getByLabel('Service').fill('Same Day')
-  await page.getByLabel('Value').fill('55')
-  await page.getByRole('button', { name: 'Create booking' }).click()
+  await page.getByRole('spinbutton', { name: 'Value' }).fill('55')
+  await page.locator('form').getByRole('button', { name: 'Create shipment' }).click()
 
   const row = page.getByRole('row').filter({ hasText: 'DACH-CRUD-1' })
-  await expect(row).toContainText('CRUD Customer')
+  await expect(row).toContainText('London to York')
   await row.getByRole('button', { name: 'Edit' }).click()
   await page.getByLabel('Status').selectOption('delivered')
   await page.getByRole('button', { name: 'Save changes' }).click()
-  await expect(row).toContainText('delivered')
+  await expect(row).toContainText('Arrived')
 
   await row.getByRole('button', { name: 'Delete' }).click()
-  await page.getByRole('button', { name: 'Delete booking' }).click()
+  await page.getByRole('button', { name: 'Delete shipment' }).click()
   await expect(page.getByText('DACH-CRUD-1')).toHaveCount(0)
 })
 
