@@ -1,0 +1,32 @@
+import {
+  BarChart3,
+  Boxes,
+  Car,
+  ClipboardList,
+  CreditCard,
+  Headphones,
+  Map,
+  MessageSquare,
+  Package,
+  Settings,
+  Shield,
+  Star,
+  Users,
+} from 'lucide-vue-next'
+
+export const adminNavigation = [
+  { label: 'Dashboard', to: '/', icon: BarChart3 },
+  { label: 'Bookings', to: '/bookings', icon: ClipboardList },
+  { label: 'Customers', to: '/customers', icon: Users },
+  { label: 'Drivers', to: '/drivers', icon: Car },
+  { label: 'Quotes', to: '/quotes', icon: CreditCard },
+  { label: 'Live deliveries', to: '/live-deliveries', icon: Map },
+  { label: 'Services', to: '/services', icon: Package },
+  { label: 'Pricing', to: '/pricing', icon: Boxes },
+  { label: 'Coverage', to: '/coverage', icon: Map },
+  { label: 'Reviews', to: '/reviews', icon: Star },
+  { label: 'Contact requests', to: '/contact-requests', icon: Headphones },
+  { label: 'Team', to: '/team', icon: Shield },
+  { label: 'Settings', to: '/settings', icon: Settings },
+  { label: 'Audit logs', to: '/audit-logs', icon: MessageSquare },
+]

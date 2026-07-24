@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-soft text-ink font-sans antialiased;
+  }
+}
+
+@layer components {
+  .admin-page {
+    display: grid;
+    @apply gap-5;
+  }
+
+  .page-head {
+    @apply flex items-start justify-between gap-4 max-md:grid;
+  }
+
+  .grid {
+    display: grid;
+    @apply gap-4;
+  }
+
+  .card {
+    @apply rounded border border-line bg-panel shadow-[0_1px_2px_rgb(17_24_22_/_5%)];
+  }
+
+  .metric {
+    @apply p-4;
+  }
+
+  .metric strong {
+    @apply block text-3xl;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .muted {
+    @apply text-muted;
+  }
+
+  .text-regular {
+    font-weight: var(--font-weight-regular);
+  }
+
+  .text-medium {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .text-semibold {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .text-bold {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .control {
+    @apply min-h-10 rounded-md border border-line bg-white px-3 py-2;
+  }
+
+  .button {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent bg-ink px-3.5 font-semibold text-white;
+  }
+
+  .button.secondary {
+    @apply border-line bg-white text-ink;
+  }
+}
