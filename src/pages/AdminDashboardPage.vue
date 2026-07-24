@@ -5,7 +5,7 @@
       <div class="banner-shade"></div>
       <div class="banner-copy">
         <span>Live network view</span>
-        <strong>Keep every route moving with dispatch, proof, and exceptions in one place.</strong>
+        <strong>Today’s courier operations at a glance.</strong>
       </div>
       <div class="banner-chip">
         <span>Today</span>
@@ -82,10 +82,10 @@ onMounted(() => {
   font-weight: var(--font-weight-semibold);
 }
 .banner-copy strong {
-  max-width: 22ch;
+  max-width: 18ch;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2vw, 2rem);
-  line-height: 1.05;
+  font-size: clamp(1.2rem, 1.45vw, 1.55rem);
+  line-height: 1.12;
   font-weight: var(--font-weight-bold);
 }
 .banner-chip {
