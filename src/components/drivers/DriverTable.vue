@@ -6,6 +6,7 @@
         <th>Area</th>
         <th>Status</th>
         <th>Vehicle</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -18,6 +19,14 @@
           <AppBadge>{{ driver.status }}</AppBadge>
         </td>
         <td>{{ driver.vehicle }}</td>
+        <td>
+          <div class="table-actions">
+            <button class="text-action" type="button" @click="$emit('edit', driver)">Edit</button>
+            <button class="text-action danger" type="button" @click="$emit('delete', driver)">
+              Delete
+            </button>
+          </div>
+        </td>
       </tr>
     </tbody></AppTable
   >
@@ -27,4 +36,18 @@ import AppBadge from '@/components/common/AppBadge.vue'
 import AppTable from '@/components/common/AppTable.vue'
 import type { Driver } from '@/types/driver'
 defineProps<{ drivers: Driver[] }>()
+defineEmits<{ edit: [driver: Driver]; delete: [driver: Driver] }>()
 </script>
+<style scoped>
+.table-actions {
+  display: flex;
+  gap: 12px;
+}
+.text-action {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+}
+.text-action.danger {
+  color: #c2410c;
+}
+</style>

@@ -6,6 +6,7 @@
         <th>Base price</th>
         <th>SLA</th>
         <th>Status</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
@@ -15,6 +16,14 @@
         <td>{{ service.sla }}</td>
         <td>
           <AppBadge>{{ service.active ? 'Active' : 'Paused' }}</AppBadge>
+        </td>
+        <td>
+          <div class="table-actions">
+            <button class="text-action" type="button" @click="$emit('edit', service)">Edit</button>
+            <button class="text-action danger" type="button" @click="$emit('delete', service)">
+              Delete
+            </button>
+          </div>
         </td>
       </tr>
     </tbody></AppTable
@@ -26,4 +35,18 @@ import AppTable from '@/components/common/AppTable.vue'
 import type { CourierService } from '@/types/service'
 import { formatCurrency } from '@/utils/currency'
 defineProps<{ services: CourierService[] }>()
+defineEmits<{ edit: [service: CourierService]; delete: [service: CourierService] }>()
 </script>
+<style scoped>
+.table-actions {
+  display: flex;
+  gap: 12px;
+}
+.text-action {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-semibold);
+}
+.text-action.danger {
+  color: #c2410c;
+}
+</style>
