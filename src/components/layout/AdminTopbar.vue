@@ -34,42 +34,40 @@
           <ChevronDown :size="16" />
         </button>
 
-        <Transition name="dropdown">
-          <div
-            v-if="isOpen"
-            ref="floating"
-            class="dropdown"
-            :style="floatingStyles"
-            role="menu"
-            @keydown.escape.prevent="closeMenu"
-          >
-            <div class="dropdown-head">
-              <strong>{{ userName }}</strong>
-              <span>{{ userRole }}</span>
-              <small>{{ auth.user?.email }}</small>
-            </div>
-            <RouterLink role="menuitem" to="/profile" @click="closeMenu">View profile</RouterLink>
-            <RouterLink role="menuitem" to="/settings/account" @click="closeMenu">
-              Account settings
-            </RouterLink>
-            <RouterLink role="menuitem" to="/settings/security" @click="closeMenu">
-              Security
-            </RouterLink>
-            <RouterLink role="menuitem" to="/settings/notifications" @click="closeMenu">
-              Notification preferences
-            </RouterLink>
-            <button
-              class="signout"
-              type="button"
-              role="menuitem"
-              aria-label="Sign out of Dach Courier Admin"
-              @click="logout"
-            >
-              <LogOut :size="16" />
-              Sign out
-            </button>
+        <div
+          v-if="isOpen"
+          ref="floating"
+          class="dropdown"
+          :style="floatingStyles"
+          role="menu"
+          @keydown.escape.prevent="closeMenu"
+        >
+          <div class="dropdown-head">
+            <strong>{{ userName }}</strong>
+            <span>{{ userRole }}</span>
+            <small>{{ auth.user?.email }}</small>
           </div>
-        </Transition>
+          <RouterLink role="menuitem" to="/profile" @click="closeMenu">View profile</RouterLink>
+          <RouterLink role="menuitem" to="/settings/account" @click="closeMenu">
+            Account settings
+          </RouterLink>
+          <RouterLink role="menuitem" to="/settings/security" @click="closeMenu">
+            Security</RouterLink
+          >
+          <RouterLink role="menuitem" to="/settings/notifications" @click="closeMenu">
+            Notification preferences
+          </RouterLink>
+          <button
+            class="signout"
+            type="button"
+            role="menuitem"
+            aria-label="Sign out of Dach Courier Admin"
+            @click="logout"
+          >
+            <LogOut :size="16" />
+            Sign out
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -230,17 +228,6 @@ onClickOutside(menuRoot, () => {
   box-shadow: var(--dach-shadow-md);
   padding: 8px;
   z-index: 30;
-}
-.dropdown-enter-active,
-.dropdown-leave-active {
-  transition:
-    opacity 180ms var(--dach-motion-ease),
-    transform 180ms var(--dach-motion-ease);
-}
-.dropdown-enter-from,
-.dropdown-leave-to {
-  opacity: 0;
-  transform: scale(0.98) translateY(-4px);
 }
 .dropdown-head {
   display: grid;

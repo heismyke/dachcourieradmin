@@ -1,5 +1,5 @@
 <template>
-  <div v-auto-animate class="toasts">
+  <div class="toasts">
     <div v-for="item in store.items" :key="item" class="toast">{{ item }}</div>
   </div>
 </template>
@@ -22,8 +22,5 @@ const store = useNotificationsStore()
   border-radius: 6px;
   padding: 10px 12px;
   box-shadow: var(--dach-shadow-md);
-  transition:
-    opacity var(--dach-motion-normal) var(--dach-motion-ease),
-    transform var(--dach-motion-normal) var(--dach-motion-ease);
 }
 </style>

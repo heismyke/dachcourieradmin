@@ -18,18 +18,9 @@
   font-weight: var(--font-weight-semibold);
   padding: 0 14px;
   cursor: pointer;
-  transition:
-    background var(--dach-motion-fast) var(--dach-motion-ease),
-    border-color var(--dach-motion-fast) var(--dach-motion-ease),
-    box-shadow var(--dach-motion-fast) var(--dach-motion-ease),
-    transform var(--dach-motion-fast) var(--dach-motion-ease);
 }
 .button:hover {
   box-shadow: var(--dach-shadow-sm);
-  transform: translateY(-1px) scale(1.02);
-}
-.button:active {
-  transform: translateY(0) scale(1);
 }
 .button.secondary {
   background: #fff;
