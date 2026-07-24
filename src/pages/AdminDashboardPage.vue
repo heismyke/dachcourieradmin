@@ -7,9 +7,22 @@
         <span>Live network view</span>
         <strong>Today’s courier operations at a glance.</strong>
       </div>
-      <div class="banner-chip">
-        <span>Today</span>
-        <strong>{{ store.metrics[0]?.value ?? '184' }}</strong>
+      <div class="banner-panel">
+        <span>Shift summary</span>
+        <div class="banner-stats">
+          <strong>{{ store.metrics[1]?.value ?? '98.6%' }}</strong>
+          <small>on-time</small>
+        </div>
+        <dl>
+          <div>
+            <dt>Active</dt>
+            <dd>{{ store.metrics[0]?.value ?? '184' }}</dd>
+          </div>
+          <div>
+            <dt>Exceptions</dt>
+            <dd>{{ store.metrics[3]?.value ?? '4' }}</dd>
+          </div>
+        </dl>
       </div>
     </section>
     <div class="page-head">
@@ -76,7 +89,7 @@ onMounted(() => {
   color: #fff;
 }
 .banner-copy span,
-.banner-chip span {
+.banner-panel > span {
   color: rgb(255 255 255 / 78%);
   font-size: 0.86rem;
   font-weight: var(--font-weight-semibold);
@@ -88,23 +101,45 @@ onMounted(() => {
   line-height: 1.12;
   font-weight: var(--font-weight-bold);
 }
-.banner-chip {
+.banner-panel {
   position: absolute;
   right: 18px;
   bottom: 18px;
   z-index: 1;
   display: grid;
-  gap: 2px;
-  min-width: 96px;
+  gap: 10px;
+  min-width: 190px;
   border: 1px solid rgb(255 255 255 / 24%);
   border-radius: 7px;
   background: rgb(255 255 255 / 13%);
   color: #fff;
-  padding: 10px 12px;
+  padding: 13px 14px;
 }
-.banner-chip strong {
-  font-size: 1.35rem;
+.banner-stats {
+  display: grid;
+  gap: 2px;
+}
+.banner-stats strong {
+  font-size: 1.5rem;
   line-height: 1;
+}
+.banner-stats small {
+  color: rgb(255 255 255 / 72%);
+  font-weight: var(--font-weight-semibold);
+}
+.banner-panel dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.banner-panel dt {
+  color: rgb(255 255 255 / 68%);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+}
+.banner-panel dd {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
 }
 .split {
   display: grid;
@@ -116,11 +151,11 @@ onMounted(() => {
     min-height: 260px;
     padding: 18px;
   }
-  .banner-chip {
+  .banner-panel {
     position: relative;
     right: auto;
     bottom: auto;
-    width: max-content;
+    width: min(100%, 240px);
     margin-top: 18px;
   }
 }
