@@ -125,15 +125,15 @@
         </div>
         <div class="form-grid">
           <AppInput v-model="form.reference" label="Reference" required />
-          <AppInput v-model="form.customer" label="Customer" required />
-          <AppInput v-model="form.route" label="Route" required />
+          <AppInput v-model="form.customer" label="Customer ID" required />
+          <AppInput v-model="form.route" label="Route: pickup -> dropoff" required />
           <AppSelect v-model="form.status" label="Status">
             <option v-for="status in bookingStatuses" :key="status" :value="status">
               {{ status }}
             </option>
           </AppSelect>
           <AppInput v-model="form.driver" label="Driver" required />
-          <AppInput v-model="form.service" label="Service" required />
+          <AppInput v-model="form.service" label="Service ID" required />
           <AppInput v-model="form.value" label="Value" min="0" step="0.01" type="number" required />
         </div>
         <div class="modal-actions">
@@ -317,10 +317,10 @@ function closeForm() {
   formOpen.value = false
 }
 
-function saveBooking() {
+async function saveBooking() {
   const payload = { ...form, value: Number(form.value) }
-  if (editingId.value) store.update(editingId.value, payload)
-  else store.create(payload)
+  if (editingId.value) await store.update(editingId.value, payload)
+  else await store.create(payload)
   closeForm()
 }
 
@@ -328,9 +328,9 @@ function openDelete(booking: Booking) {
   deletingBooking.value = booking
 }
 
-function deleteBooking() {
+async function deleteBooking() {
   if (!deletingBooking.value) return
-  store.remove(deletingBooking.value.id)
+  await store.remove(deletingBooking.value.id)
   deletingBooking.value = null
 }
 </script>

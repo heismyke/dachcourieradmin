@@ -9,15 +9,16 @@ export const useAdminCustomersStore = defineStore('adminCustomers', {
       this.items = await customerApi.list()
       this.loaded = true
     },
-    create(payload: Omit<Customer, 'id'>) {
-      this.items.unshift({ ...payload, id: `cus_${Date.now()}` })
+    async create(payload: Omit<Customer, 'id'>) {
+      const customer = await customerApi.create(payload)
+      this.items.unshift(customer)
     },
-    update(id: string, payload: Omit<Customer, 'id'>) {
-      this.items = this.items.map((customer) =>
-        customer.id === id ? { ...payload, id } : customer,
-      )
+    async update(id: string, payload: Omit<Customer, 'id'>) {
+      const updated = await customerApi.update(id, payload)
+      this.items = this.items.map((customer) => (customer.id === id ? updated : customer))
     },
-    remove(id: string) {
+    async remove(id: string) {
+      await customerApi.remove(id)
       this.items = this.items.filter((customer) => customer.id !== id)
     },
   },

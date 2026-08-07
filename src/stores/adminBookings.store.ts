@@ -10,13 +10,16 @@ export const useAdminBookingsStore = defineStore('adminBookings', {
       this.items = await bookingApi.list()
       this.loaded = true
     },
-    create(payload: Omit<Booking, 'id'>) {
-      this.items.unshift({ ...payload, id: `bk_${Date.now()}` })
+    async create(payload: Omit<Booking, 'id'>) {
+      const booking = await bookingApi.create(payload)
+      this.items.unshift(booking)
     },
-    update(id: string, payload: Omit<Booking, 'id'>) {
-      this.items = this.items.map((booking) => (booking.id === id ? { ...payload, id } : booking))
+    async update(id: string, payload: Omit<Booking, 'id'>) {
+      const updated = await bookingApi.update(id, payload)
+      this.items = this.items.map((booking) => (booking.id === id ? updated : booking))
     },
-    remove(id: string) {
+    async remove(id: string) {
+      await bookingApi.remove(id)
       this.items = this.items.filter((booking) => booking.id !== id)
     },
   },

@@ -1,11 +1,10 @@
-import { apiClient } from './client'
-import { adminMock } from '@/services/mock/admin.mock'
+import { apiClient, unwrapList } from './client'
+import { mapQuote } from './mappers'
 import type { Quote } from '@/types/quote'
 
 export const quoteApi = {
   async list(): Promise<Quote[]> {
-    if (import.meta.env.VITE_USE_MOCK_API !== 'false') return adminMock.quotes()
-    const { data } = await apiClient.get<Quote[]>('/quotes')
-    return data
+    const { data } = await apiClient.get('/quotes')
+    return unwrapList<Record<string, unknown>>(data).map(mapQuote)
   },
 }

@@ -87,10 +87,10 @@ function closeForm() {
   formOpen.value = false
 }
 
-function saveCustomer() {
+async function saveCustomer() {
   const payload = { ...form, bookings: Number(form.bookings), spend: Number(form.spend) }
-  if (editingId.value) store.update(editingId.value, payload)
-  else store.create(payload)
+  if (editingId.value) await store.update(editingId.value, payload)
+  else await store.create(payload)
   closeForm()
 }
 
@@ -98,9 +98,9 @@ function openDelete(customer: Customer) {
   deletingCustomer.value = customer
 }
 
-function deleteCustomer() {
+async function deleteCustomer() {
   if (!deletingCustomer.value) return
-  store.remove(deletingCustomer.value.id)
+  await store.remove(deletingCustomer.value.id)
   deletingCustomer.value = null
 }
 </script>

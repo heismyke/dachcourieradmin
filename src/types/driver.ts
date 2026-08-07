@@ -4,4 +4,5 @@ export interface Driver {
   area: string
   status: 'available' | 'assigned' | 'offline'
   vehicle: string
+  licenseNumber?: string
 }

@@ -71,6 +71,12 @@ const password = ref('')
 const showPassword = ref(false)
 const auth = useAuthStore()
 const router = useRouter()
+
+if (import.meta.env.DEV) {
+  email.value = import.meta.env.VITE_DEV_LOGIN_EMAIL ?? 'admin@dachcourier.co.uk'
+  password.value = import.meta.env.VITE_DEV_LOGIN_PASSWORD ?? 'ChangeMe123!'
+}
+
 const submit = async () => {
   await auth.login(email.value, password.value)
   router.push('/')

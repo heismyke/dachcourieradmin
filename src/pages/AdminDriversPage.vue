@@ -15,6 +15,7 @@
         <div class="form-grid">
           <AppInput v-model="form.name" label="Name" required />
           <AppInput v-model="form.area" label="Area" required />
+          <AppInput v-model="form.licenseNumber" label="License number" required />
           <AppSelect v-model="form.status" label="Status">
             <option value="available">available</option>
             <option value="assigned">assigned</option>
@@ -63,10 +64,11 @@ const form = reactive({
   area: '',
   status: 'available' as Driver['status'],
   vehicle: '',
+  licenseNumber: '',
 })
 
 function resetForm() {
-  Object.assign(form, { name: '', area: '', status: 'available', vehicle: '' })
+  Object.assign(form, { name: '', area: '', status: 'available', vehicle: '', licenseNumber: '' })
 }
 
 function openCreate() {
@@ -85,9 +87,9 @@ function closeForm() {
   formOpen.value = false
 }
 
-function saveDriver() {
-  if (editingId.value) store.update(editingId.value, { ...form })
-  else store.create({ ...form })
+async function saveDriver() {
+  if (editingId.value) await store.update(editingId.value, { ...form })
+  else await store.create({ ...form })
   closeForm()
 }
 
@@ -95,9 +97,9 @@ function openDelete(driver: Driver) {
   deletingDriver.value = driver
 }
 
-function deleteDriver() {
+async function deleteDriver() {
   if (!deletingDriver.value) return
-  store.remove(deletingDriver.value.id)
+  await store.remove(deletingDriver.value.id)
   deletingDriver.value = null
 }
 </script>

@@ -1,10 +1,9 @@
-import { apiClient } from './client'
-import { adminMock } from '@/services/mock/admin.mock'
+import { apiClient, unwrapList } from './client'
+import { mapDelivery } from './mappers'
 
 export const trackingApi = {
   async liveDeliveries() {
-    if (import.meta.env.VITE_USE_MOCK_API !== 'false') return adminMock.liveDeliveries()
-    const { data } = await apiClient.get('/tracking/live')
-    return data
+    const { data } = await apiClient.get('/deliveries')
+    return unwrapList<Record<string, unknown>>(data).map(mapDelivery)
   },
 }

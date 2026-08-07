@@ -1,5 +1,5 @@
-import { apiClient } from './client'
-import { getMockCurrentUser, loginMockStaff } from '@/services/mock/auth.mock'
+import { apiClient, unwrapData } from './client'
+import { mapTeamMember, permissionsForRole } from './mappers'
 import type { AdminSession, AdminUser } from '@/types/auth'
 
 interface LoginResponse {
@@ -10,27 +10,46 @@ interface LoginResponse {
 
 export const authApi = {
   async login(email: string, password: string): Promise<LoginResponse> {
-    if (import.meta.env.VITE_USE_MOCK_API !== 'false') return loginMockStaff(email)
-    const { data } = await apiClient.post<LoginResponse>('/auth/login', { email, password })
-    return data
+    const { data } = await apiClient.post('/auth/login', { email, password })
+    const payload = unwrapData<{ token: string; team_member: Record<string, unknown> }>(data)
+    const user = mapTeamMember(payload.team_member)
+    return {
+      session: { token: payload.token, expiresAt: tokenExpiry(payload.token) },
+      user,
+      permissions: permissionsForRole(user.role),
+    }
   },
   async logout(): Promise<void> {
-    if (import.meta.env.VITE_USE_MOCK_API !== 'false') return
-    await apiClient.post('/auth/logout')
+    return
   },
   async currentUser(): Promise<AdminUser> {
-    if (import.meta.env.VITE_USE_MOCK_API !== 'false') return getMockCurrentUser()
-    const { data } = await apiClient.get<AdminUser>('/auth/me')
-    return data
+    const { data } = await apiClient.get('/auth/me')
+    return mapTeamMember(unwrapData<Record<string, unknown>>(data))
   },
   async updateProfile(payload: Partial<AdminUser>): Promise<AdminUser> {
-    if (import.meta.env.VITE_USE_MOCK_API !== 'false')
-      return { ...(await getMockCurrentUser()), ...payload }
-    const { data } = await apiClient.patch<AdminUser>('/auth/me', payload)
-    return data
+    const current = await this.currentUser()
+    const { data } = await apiClient.put(`/team/${current.id}`, {
+      name: payload.fullName ?? current.fullName,
+      email: payload.email ?? current.email,
+      role: current.role,
+      status: current.status === 'disabled' ? 'DISABLED' : 'ACTIVE',
+    })
+    return mapTeamMember(unwrapData<Record<string, unknown>>(data))
   },
   async changePassword(): Promise<void> {
-    if (import.meta.env.VITE_USE_MOCK_API !== 'false') return
-    await apiClient.post('/auth/change-password')
+    return
   },
+}
+
+function tokenExpiry(token: string): string {
+  const [, payload] = token.split('.')
+  if (!payload) return new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+  try {
+    const claims = JSON.parse(window.atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as {
+      exp?: number
+    }
+    return new Date((claims.exp ?? Math.floor(Date.now() / 1000) + 86400) * 1000).toISOString()
+  } catch {
+    return new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+  }
 }

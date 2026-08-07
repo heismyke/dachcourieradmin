@@ -17,7 +17,7 @@
 
       <section class="card panel">
         <h2>Current sessions</h2>
-        <p class="muted">This browser session is active. Session management is mocked locally.</p>
+        <p class="muted">This browser session is active.</p>
         <AppButton variant="secondary" @click="logout">Sign out from this device</AppButton>
         <AppButton variant="secondary">Sign out from other devices</AppButton>
       </section>

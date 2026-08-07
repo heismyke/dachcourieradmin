@@ -91,15 +91,15 @@ function closeForm() {
   formOpen.value = false
 }
 
-function saveService() {
+async function saveService() {
   const payload = {
     name: form.name,
     basePrice: Number(form.basePrice),
     sla: form.sla,
     active: form.active === 'true',
   }
-  if (editingId.value) store.update(editingId.value, payload)
-  else store.create(payload)
+  if (editingId.value) await store.update(editingId.value, payload)
+  else await store.create(payload)
   closeForm()
 }
 
@@ -107,9 +107,9 @@ function openDelete(service: CourierService) {
   deletingService.value = service
 }
 
-function deleteService() {
+async function deleteService() {
   if (!deletingService.value) return
-  store.remove(deletingService.value.id)
+  await store.remove(deletingService.value.id)
   deletingService.value = null
 }
 </script>

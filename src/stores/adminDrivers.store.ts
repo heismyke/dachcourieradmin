@@ -1,21 +1,24 @@
 import { defineStore } from 'pinia'
-import { drivers } from '@/mocks/drivers'
+import { driverApi } from '@/services/api/driver.api'
 import type { Driver } from '@/types/driver'
 export const useAdminDriversStore = defineStore('adminDrivers', {
   state: () => ({ items: [] as Driver[], loaded: false }),
   actions: {
     async load() {
       if (this.loaded) return
-      this.items = [...drivers]
+      this.items = await driverApi.list()
       this.loaded = true
     },
-    create(payload: Omit<Driver, 'id'>) {
-      this.items.unshift({ ...payload, id: `drv_${Date.now()}` })
+    async create(payload: Omit<Driver, 'id'>) {
+      const driver = await driverApi.create(payload)
+      this.items.unshift(driver)
     },
-    update(id: string, payload: Omit<Driver, 'id'>) {
-      this.items = this.items.map((driver) => (driver.id === id ? { ...payload, id } : driver))
+    async update(id: string, payload: Omit<Driver, 'id'>) {
+      const updated = await driverApi.update(id, payload)
+      this.items = this.items.map((driver) => (driver.id === id ? updated : driver))
     },
-    remove(id: string) {
+    async remove(id: string) {
+      await driverApi.remove(id)
       this.items = this.items.filter((driver) => driver.id !== id)
     },
   },

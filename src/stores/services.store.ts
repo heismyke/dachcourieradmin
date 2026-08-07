@@ -9,13 +9,16 @@ export const useServicesStore = defineStore('services', {
       this.items = await servicesApi.list()
       this.loaded = true
     },
-    create(payload: Omit<CourierService, 'id'>) {
-      this.items.unshift({ ...payload, id: `svc_${Date.now()}` })
+    async create(payload: Omit<CourierService, 'id'>) {
+      const service = await servicesApi.create(payload)
+      this.items.unshift(service)
     },
-    update(id: string, payload: Omit<CourierService, 'id'>) {
-      this.items = this.items.map((service) => (service.id === id ? { ...payload, id } : service))
+    async update(id: string, payload: Omit<CourierService, 'id'>) {
+      const updated = await servicesApi.update(id, payload)
+      this.items = this.items.map((service) => (service.id === id ? updated : service))
     },
-    remove(id: string) {
+    async remove(id: string) {
+      await servicesApi.remove(id)
       this.items = this.items.filter((service) => service.id !== id)
     },
   },
